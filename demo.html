@@ -1,796 +1,191 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Démo · SmartFlow — Simulation de trafic en temps réel</title>
-<meta name="description" content="Comparez en direct un carrefour à feux classiques vs SmartFlow IA. Simulation interactive : réduction d'attente, baisse du CO₂, adaptation intelligente du trafic.">
-<meta name="keywords" content="simulation trafic, feux intelligents démo, SmartFlow simulation, comparaison feux classiques IA, smart traffic demo, carrefour intelligent">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="canonical" href="https://smartflowprojet.com/demo.html">
-<meta name="theme-color" content="#102B1C">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo · SmartFlow, simulation d'un carrefour</title>
+<meta name="description" content="Simulation interactive : le même carrefour et le même trafic, pilotés par un cycle fixe puis par SmartFlow. Comparez l'attente et le CO₂ en direct.">
+<link rel="canonical" href="https://smartflowprojet.com/demo">
+<meta name="theme-color" content="#F5F6F3">
+<link rel="icon" href="assets/icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://smartflowprojet.com/demo.html">
-<meta property="og:title" content="Démo SmartFlow — Simulation de trafic en temps réel">
-<meta property="og:description" content="Comparez en direct un carrefour à feux classiques vs SmartFlow IA. Simulation interactive avec résultats instantanés.">
+<meta property="og:site_name" content="SmartFlow">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://smartflowprojet.com/demo">
+<meta property="og:title" content="Démo · SmartFlow, simulation d'un carrefour">
+<meta property="og:description" content="Simulation interactive : le même carrefour et le même trafic, pilotés par un cycle fixe puis par SmartFlow. Comparez l'attente et le CO₂ en direct.">
 <meta property="og:image" content="https://smartflowprojet.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SmartFlow : des feux qui pensent, pour une ville qui respire.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Démo SmartFlow — Simulation de trafic en temps réel">
-<meta name="twitter:description" content="Comparez en direct un carrefour à feux classiques vs SmartFlow IA.">
-<meta name="twitter:image" content="https://smartflowprojet.com/og-image.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Démo SmartFlow",
-  "description": "Simulation interactive comparant feux classiques et SmartFlow IA sur un même carrefour.",
-  "url": "https://smartflowprojet.com/demo.html",
-  "isPartOf": { "@type": "WebSite", "name": "SmartFlow", "url": "https://smartflowprojet.com" }
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg-main:#102B1C;
-  --bg-secondary:#1B3D2C;
-  --bg-darkest:#0C2015;
-  --accent:#13C99A;
-  --accent2:#4DB888;
-  --text:#FFFFFF;
-  --text-muted:#A8C8B8;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg-main);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
-
-/* ── CURSOR ── */
-#cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen}
-#cursor-ring{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);opacity:.45;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .28s cubic-bezier(0.22,1,0.36,1),opacity .2s}
-
-/* ── NAV ── */
-#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
-#navbar.scrolled{background:rgba(10,21,16,.75);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 1px 0 rgba(19,201,154,.12)}
-.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--accent);text-decoration:none}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;position:relative}
-.nav-links a:hover,.nav-links a.active{color:var(--accent)}
-.nav-links a:not(.nav-cta){transition:color .2s,transform .2s}
-.nav-links a:not(.nav-cta):hover{transform:translateY(-1px)}
-.nav-cta{background:var(--accent);color:var(--bg-main)!important;font-weight:700!important;padding:8px 20px;border-radius:999px;transition:transform .2s,box-shadow .2s!important}
-.nav-cta:hover{transform:scale(1.04)!important;box-shadow:0 0 16px rgba(19,201,154,.4)}
-@media(max-width:768px){.nav-links{display:none}#navbar{padding:0 20px}}
-
-/* ── HAMBURGER ── */
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;z-index:1001}
-.hamburger span{display:block;width:22px;height:2px;background:var(--accent);border-radius:2px;transition:transform .3s,opacity .3s}
-@media(max-width:768px){.hamburger{display:flex}}
-.mobile-nav{display:none;position:fixed;inset:0;z-index:997;background:rgba(10,21,16,.97);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:40px}
-.mobile-nav.open{display:flex}
-.mobile-nav a{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,6vw,36px);font-weight:700;color:#fff;text-decoration:none;transition:color .2s}
-.mobile-nav a:hover,.mobile-nav a.active{color:var(--accent)}
-.mobile-nav-close{position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;padding:8px}
-.mobile-nav-close svg{width:28px;height:28px;stroke:var(--accent);stroke-width:2;stroke-linecap:round;fill:none}
-
-/* ── SCROLL BAR ── */
-#scroll-bar{position:fixed;top:0;left:0;height:1px;background:var(--accent);z-index:9999;width:0%;transition:width .1s linear}
-
-/* ── HERO ── */
-#hero{padding:120px 24px 52px;text-align:center;position:relative;overflow:hidden}
-#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 800px 600px at 50% -100px,rgba(19,201,154,.12) 0%,transparent 70%);pointer-events:none}
-.hero-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:rgba(19,201,154,.08);border:1px solid rgba(19,201,154,.22);padding:6px 16px;border-radius:20px;margin-bottom:24px;font-family:'Space Grotesk',sans-serif}
-.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
-.hero-h1 span{background:linear-gradient(120deg,var(--accent) 0%,#52e8ce 50%,var(--accent2) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
-@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
-.hero-sub{color:var(--text-muted);font-size:17px;max-width:520px;margin:0 auto;line-height:1.7}
-
-/* ── SPEED CONTROLS ── */
-.controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:32px 24px 20px;flex-wrap:wrap}
-.ctrl-lbl{font-size:13px;color:var(--text-muted);font-weight:500;margin-right:4px}
-.spd-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--text-muted);padding:8px 18px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
-.spd-btn:hover{background:rgba(19,201,154,.1);border-color:rgba(19,201,154,.3);color:var(--accent)}
-.spd-btn.on{background:rgba(19,201,154,.15);border-color:rgba(19,201,154,.5);color:var(--accent)}
-.rst-btn{background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--text-muted);padding:8px 18px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-left:8px}
-.rst-btn:hover{border-color:rgba(255,255,255,.28);color:#fff}
-
-/* ── SIM GRID ── */
-#sim{padding:0 24px 40px;max-width:1200px;margin:0 auto}
-.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:720px){.sim-grid{grid-template-columns:1fr}}
-
-/* ── PANELS ── */
-.panel{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s}
-.panel--fix{border:1px solid rgba(255,60,60,.2);background:rgba(18,6,6,.6);box-shadow:0 4px 40px rgba(0,0,0,.4)}
-.panel--smt{border:1px solid rgba(19,201,154,.22);background:rgba(12,26,19,.7);box-shadow:0 4px 40px rgba(0,0,0,.3)}
-
-.panel-head{display:flex;align-items:center;gap:10px;padding:15px 20px 13px}
-.panel--fix .panel-head{background:rgba(255,40,40,.05);border-bottom:1px solid rgba(255,60,60,.1)}
-.panel--smt .panel-head{background:rgba(19,201,154,.04);border-bottom:1px solid rgba(19,201,154,.1)}
-.p-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.panel--fix .p-dot{background:#ff4040;box-shadow:0 0 8px rgba(255,50,50,.8)}
-.panel--smt .p-dot{background:var(--accent);box-shadow:0 0 8px rgba(19,201,154,.8)}
-.p-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.panel--fix .p-title{color:rgba(255,100,100,.9)}
-.panel--smt .p-title{color:var(--accent)}
-.p-phase{margin-left:auto;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px}
-.panel--fix .p-phase{background:rgba(255,60,60,.1);color:rgba(255,120,120,.9);border:1px solid rgba(255,60,60,.2)}
-.panel--smt .p-phase{background:rgba(19,201,154,.08);color:var(--accent);border:1px solid rgba(19,201,154,.2)}
-
-canvas{display:block;width:100%}
-
-/* ── STATS BAR ── */
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.05)}
-.stat{padding:14px 14px;display:flex;flex-direction:column;gap:4px;border-right:1px solid rgba(255,255,255,.05)}
-.stat:last-child{border-right:none}
-.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);font-weight:500}
-.stat-val{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.stat-unit{font-size:10px;color:var(--text-muted);font-weight:400}
-.panel--fix .stat-val{color:#ff7070}
-.panel--smt .stat-val{color:var(--accent)}
-
-/* ── BRAIN BAR ── */
-.brain-bar{padding:9px 16px;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);border-top:1px solid rgba(19,201,154,.08);background:rgba(19,201,154,.03);min-height:34px}
-.b-pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bpulse 1.4s ease-in-out infinite;flex-shrink:0}
-@keyframes bpulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
-
-/* ── COMPARISON BANNER ── */
-.compare{margin:22px 0 0;padding:20px 28px;border-radius:16px;background:rgba(19,201,154,.06);border:1px solid rgba(19,201,154,.18);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.cmp-label{font-size:14px;color:var(--text-muted);flex:1;min-width:180px}
-.cmp-label strong{color:#fff}
-.cmp-ratio{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cmp-bar-wrap{flex:1;min-width:120px;height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
-.cmp-bar{height:100%;background:linear-gradient(90deg,var(--accent),#52e8ce);border-radius:4px;width:0%;transition:width .6s cubic-bezier(0.22,1,0.36,1)}
-
-/* ── DOWNLOAD SECTION ── */
-#download{padding:60px 24px;max-width:1200px;margin:0 auto}
-.dl-card{background:var(--bg-secondary);border:1px solid rgba(19,201,154,.15);border-radius:20px;padding:40px 48px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;position:relative;overflow:hidden}
-.dl-card::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(19,201,154,.08) 0%,transparent 65%);pointer-events:none}
-.dl-icon{width:56px;height:56px;border-radius:14px;background:rgba(19,201,154,.1);border:1px solid rgba(19,201,154,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dl-icon svg{width:26px;height:26px;stroke:var(--accent);stroke-width:1.8;fill:none}
-.dl-text{flex:1;min-width:200px}
-.dl-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
-.dl-sub{color:var(--text-muted);font-size:15px;line-height:1.6}
-.dl-meta{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
-.dl-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(19,201,154,.1);color:var(--accent);border:1px solid rgba(19,201,154,.2)}
-.btn-dl{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg-darkest);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s;white-space:nowrap;flex-shrink:0}
-.btn-dl:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(19,201,154,.4)}
-.btn-dl svg{width:18px;height:18px;stroke:var(--bg-darkest);stroke-width:2;fill:none}
-@media(max-width:600px){.dl-card{padding:28px 24px}.btn-dl{width:100%;justify-content:center}}
-
-/* ── LEGEND ── */
-.legend{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px 0 60px;flex-wrap:wrap}
-.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
-.leg-dot{width:12px;height:7px;border-radius:2px}
-
-/* ── ACTIVE STATES ── */
-.spd-btn:active,.rst-btn:active{transform:scale(.95)}
-.btn-dl:active{transform:scale(.98)}
-.nav-logo{transition:opacity .2s,letter-spacing .3s}
-.nav-logo:hover{opacity:.85;letter-spacing:.5px}
-
-/* ── FOCUS VISIBLE ── */
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-
-/* ── REDUCED MOTION ── */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
-  .cmp-bar{transition:none!important}
-}
-
-/* ── HIDE CURSOR ON TOUCH ── */
-@media(hover:none){
-  body{cursor:auto}
-  #cursor,#cursor-ring{display:none}
-}
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#0C2015;font-weight:700;font-size:14px;padding:10px 18px;border-radius:0 0 10px 0;z-index:10001;text-decoration:none}
-.skip-link:focus{left:0}
-
-/* ── Polish global : sélection, scrollbar, transitions de page ── */
-::selection{background:rgba(19,201,154,.28);color:#fff}
-h1,h2,h3{text-wrap:balance}
-@view-transition{navigation:auto}
-html{scrollbar-width:thin;scrollbar-color:rgba(19,201,154,.35) #0C2015}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:#0C2015}
-::-webkit-scrollbar-thumb{background:rgba(19,201,154,.3);border-radius:5px;border:2px solid #0C2015}
-::-webkit-scrollbar-thumb:hover{background:rgba(19,201,154,.5)}
-
-/* ── FOOTER ── */
-footer{background:var(--bg-darkest);padding:60px 24px 40px;border-top:1px solid rgba(19,201,154,.08)}
-.footer-inner{max-width:1100px;margin:0 auto}
-.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:48px}
-.footer-logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--accent);text-decoration:none}
-.footer-slogan{color:var(--text-muted);font-size:14px;margin-top:8px;font-style:italic}
-.footer-links{display:flex;gap:28px;flex-wrap:wrap}
-.footer-links a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:color .2s,transform .2s}
-.footer-links a:hover{color:var(--accent);transform:translateY(-1px)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.footer-mentions{font-size:12px;color:var(--text-muted);opacity:.65}
-.footer-copy{font-size:12px;color:var(--text-muted);opacity:.7}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script src="assets/site.js?v=3" defer></script>
+<script src="assets/sim.js?v=3" defer></script>
+<script src="assets/demo.js?v=3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Démo SmartFlow","url":"https://smartflowprojet.com/demo","description":"Simulation interactive : le même carrefour et le même trafic, pilotés par un cycle fixe puis par SmartFlow. Comparez l'attente et le CO₂ en direct.","inLanguage":"fr","dateModified":"2026-12-19","isPartOf":{"@type":"WebSite","name":"SmartFlow","url":"https://smartflowprojet.com/"}}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Aller au contenu</a>
-
-<div id="cursor" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
-<div id="scroll-bar" aria-hidden="true"></div>
-
-<nav id="navbar" role="navigation" aria-label="Navigation principale">
-  <a href="index.html" class="nav-logo" aria-label="SmartFlow, Accueil">SmartFlow</a>
-  <ul class="nav-links" role="list">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="solution.html">La Solution</a></li>
-    <li><a href="projet.html">Le Projet</a></li>
-    <li><a href="demo.html" class="active">Démo</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
-</nav>
-
-<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation principale">
-  <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  <a href="index.html">Accueil</a>
-  <a href="solution.html">La Solution</a>
-  <a href="projet.html">Le Projet</a>
-  <a href="demo.html" class="active">Démo</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<main id="main">
-<section id="hero">
-  <div class="hero-chip">Simulation interactive</div>
-  <h1 class="hero-h1">Le même carrefour.<br><span>Deux réalités différentes.</span></h1>
-  <p class="hero-sub">Même flux de voitures, même instant, en vue 3D. À gauche les feux classiques, à droite SmartFlow. La différence est immédiate.</p>
-</section>
-
-<div class="controls">
-  <span class="ctrl-lbl">Vitesse :</span>
-  <button class="spd-btn on" data-s="1" aria-pressed="true">×1</button>
-  <button class="spd-btn" data-s="2" aria-pressed="false">×2</button>
-  <button class="spd-btn" data-s="4" aria-pressed="false">×4</button>
-  <button class="rst-btn" id="rst">↺ Recommencer</button>
-</div>
-
-<section id="sim">
-  <div class="sim-grid">
-
-    <!-- FEUX FIXES -->
-    <div class="panel panel--fix">
-      <div class="panel-head">
-        <div class="p-dot"></div>
-        <span class="p-title">Feux classiques</span>
-        <span class="p-phase" id="fix-phase">EW 0s</span>
-      </div>
-      <canvas id="cv-fix" width="460" height="380" role="img" aria-label="Simulation 3D isométrique animée d'un carrefour à feux classiques à cycles fixes"></canvas>
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-lbl">En file</span>
-          <span class="stat-val" id="fix-q">0</span>
-        </div>
-        <div class="stat">
-          <span class="stat-lbl">Attente moy.</span>
-          <span class="stat-val"><span id="fix-w">0.0</span><span class="stat-unit"> s</span></span>
-        </div>
-        <div class="stat">
-          <span class="stat-lbl">CO₂ gaspillé</span>
-          <span class="stat-val"><span id="fix-co2">0</span><span class="stat-unit"> g</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- SMARTFLOW -->
-    <div class="panel panel--smt">
-      <div class="panel-head">
-        <div class="p-dot"></div>
-        <span class="p-title">SmartFlow IA</span>
-        <span class="p-phase" id="smt-phase">EW 0s</span>
-      </div>
-      <canvas id="cv-smt" width="460" height="380" role="img" aria-label="Simulation 3D isométrique animée du même carrefour piloté par SmartFlow, feux adaptatifs"></canvas>
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-lbl">En file</span>
-          <span class="stat-val" id="smt-q">0</span>
-        </div>
-        <div class="stat">
-          <span class="stat-lbl">Attente moy.</span>
-          <span class="stat-val"><span id="smt-w">0.0</span><span class="stat-unit"> s</span></span>
-        </div>
-        <div class="stat">
-          <span class="stat-lbl">CO₂ économisé</span>
-          <span class="stat-val"><span id="smt-saved">0</span><span class="stat-unit"> g</span></span>
-        </div>
-      </div>
-      <div class="brain-bar">
-        <div class="b-pulse"></div>
-        <span id="brain">Analyse du trafic…</span>
-      </div>
-    </div>
-
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./" aria-label="SmartFlow, accueil"><img src="assets/icon-64.png" width="30" height="30" alt="">SmartFlow</a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="solution">La solution</a></li>
+        <li><a href="projet">Le projet</a></li>
+        <li><a href="demo" aria-current="page">Démo</a></li>
+        <li><a class="btn btn--sm" href="contact">Devenir ville pilote</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
+<main id="contenu">
+<header class="pagehead">
+  <div class="wrap">
+    <h1 class="display h1 h1--page">Le même carrefour, deux pilotages</h1>
+    <p class="lead">Les mêmes voitures arrivent aux mêmes instants des deux côtés. À gauche, un cycle fixe. À droite, SmartFlow. Seul le pilotage des feux change.</p>
+  </div>
+</header>
 
-  <!-- COMPARISON -->
-  <div class="compare" id="compare" style="display:none">
-    <div class="cmp-label">SmartFlow réduit l'attente de <strong id="cmp-pct"></strong> sur ce carrefour</div>
-    <div class="cmp-ratio" id="cmp-ratio"></div>
-    <div class="cmp-bar-wrap"><div class="cmp-bar" id="cmp-bar"></div></div>
+<section class="section section--tight" aria-labelledby="h-sim">
+  <div class="wrap">
+    <h2 class="sr" id="h-sim">Simulation</h2>
+    <div class="controls">
+      <fieldset>
+        <legend>Trafic</legend>
+        <div class="seg">
+          <label><input type="radio" name="scenario" value="pointe" checked><span>Heure de pointe</span></label>
+          <label><input type="radio" name="scenario" value="equilibre"><span>Équilibré</span></label>
+          <label><input type="radio" name="scenario" value="nuit"><span>Nuit</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Vitesse</legend>
+        <div class="seg">
+          <label><input type="radio" name="vitesse" value="1" checked><span>×&nbsp;1</span></label>
+          <label><input type="radio" name="vitesse" value="2"><span>×&nbsp;2</span></label>
+          <label><input type="radio" name="vitesse" value="4"><span>×&nbsp;4</span></label>
+        </div>
+      </fieldset>
+      <div class="controls__btns">
+        <button class="ghost" type="button" id="pause" aria-pressed="false">Pause</button>
+        <button class="ghost" type="button" id="restart">Recommencer</button>
+      </div>
+    </div>
+
+    <div class="sims" id="sims">
+      <article class="simcard" aria-labelledby="t-fix">
+        <header class="simcard__head">
+          <i class="lamp lamp--red" aria-hidden="true"></i>
+          <h2 id="t-fix">Cycle fixe</h2>
+          <span class="simcard__phase" id="fix-phase"></span>
+        </header>
+        <canvas class="iso" id="cv-fix" width="460" height="300" role="img" aria-label="Vue animée du carrefour piloté par un cycle fixe : 22 secondes de vert par axe, quel que soit le trafic."></canvas>
+        <div class="strip" aria-hidden="true">
+          <div class="strip__label"><span>Plan de feux</span><span>90 dernières secondes</span></div>
+          <div class="strip__rows"><div class="strip__axes"><span>N-S</span><span>E-O</span></div><canvas id="strip-fix"></canvas></div>
+        </div>
+        <dl class="simcard__stats">
+          <div><dt>À l'arrêt</dt><dd id="fix-q">0</dd></div>
+          <div><dt>Attente moyenne</dt><dd><span id="fix-w">0,0</span><small>s</small></dd></div>
+          <div><dt>CO₂ émis à l'arrêt</dt><dd><span id="fix-co2">0</span><small>g</small></dd></div>
+        </dl>
+        <p class="simcard__why">Vert 22&nbsp;s, orange 2,5&nbsp;s, puis l'autre axe. Toujours.</p>
+      </article>
+
+      <article class="simcard" aria-labelledby="t-smt">
+        <header class="simcard__head">
+          <i class="lamp lamp--green" aria-hidden="true"></i>
+          <h2 id="t-smt">SmartFlow</h2>
+          <span class="simcard__phase" id="smt-phase"></span>
+        </header>
+        <canvas class="iso" id="cv-smt" width="460" height="300" role="img" aria-label="Vue animée du même carrefour piloté par SmartFlow : la durée du vert suit les véhicules détectés à l'approche."></canvas>
+        <div class="strip" aria-hidden="true">
+          <div class="strip__label"><span>Plan de feux</span><span>90 dernières secondes</span></div>
+          <div class="strip__rows"><div class="strip__axes"><span>N-S</span><span>E-O</span></div><canvas id="strip-smt"></canvas></div>
+        </div>
+        <dl class="simcard__stats">
+          <div><dt>À l'arrêt</dt><dd id="smt-q">0</dd></div>
+          <div><dt>Attente moyenne</dt><dd><span id="smt-w">0,0</span><small>s</small></dd></div>
+          <div><dt>CO₂ émis à l'arrêt</dt><dd><span id="smt-co2">0</span><small>g</small></dd></div>
+        </dl>
+        <p class="simcard__why"><i class="lamp lamp--green" aria-hidden="true"></i><span id="why">Analyse du trafic</span></p>
+      </article>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <b id="result-num"></b>
+      <p id="result-text"></p>
+    </div>
   </div>
 </section>
 
-<div class="legend">
-  <div class="leg-item"><div class="leg-dot" style="background:#4a8fff"></div>Nord → Sud</div>
-  <div class="leg-item"><div class="leg-dot" style="background:#a78bfa"></div>Sud → Nord</div>
-  <div class="leg-item"><div class="leg-dot" style="background:#fb923c"></div>Est → Ouest</div>
-  <div class="leg-item"><div class="leg-dot" style="background:#f87171"></div>Ouest → Est</div>
-</div>
-
-<!-- DOWNLOAD -->
-<section id="download">
-  <div class="dl-card">
-    <div class="dl-icon">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
-    </div>
-    <div class="dl-text">
-      <div class="dl-title">Présentation complète SmartFlow</div>
-      <p class="dl-sub">Notre dossier de présentation complet — architecture technique, résultats, roadmap et étude d'impact.</p>
-      <div class="dl-meta">
-        <span class="dl-badge">PDF</span>
-      </div>
-    </div>
-    <a href="SmartFlow-Presentation.pdf" download="SmartFlow-Presentation.pdf" class="btn-dl">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Télécharger la présentation
-    </a>
+<section class="section section--alt section--tight" aria-labelledby="h-method">
+  <div class="wrap split">
+    <h2 class="display h2" id="h-method">Ce que montre cette simulation, et ce qu'elle ne montre pas</h2>
+    <ul class="method">
+      <li>C'est un modèle pédagogique, pas une mesure de terrain&nbsp;: un seul carrefour, une voie par sens, pas de piétons ni de virages.</li>
+      <li>Les deux côtés reçoivent exactement les mêmes arrivées de véhicules. Les zones vertes sur la chaussée sont celles où SmartFlow compte les véhicules.</li>
+      <li>Ici, SmartFlow est réduit à quatre règles&nbsp;: garder le vert tant que personne n'attend en face, le céder quand son axe est vide, quand la file d'en face devient plus longue, ou quand quelqu'un attend depuis plus de 25 secondes. Un vert dure au moins 5 secondes, et 30 au plus dès que quelqu'un attend en face.</li>
+      <li>Le CO₂ est compté à 0,5&nbsp;g par seconde et par véhicule à l'arrêt, soit environ 0,8 litre d'essence par heure au ralenti. C'est un ordre de grandeur.</li>
+      <li>Essayez le trafic équilibré&nbsp;: l'écart se réduit. C'est quand la demande est déséquilibrée ou faible que le cycle fixe gaspille le plus de temps.</li>
+    </ul>
   </div>
 </section>
 
+<section class="section section--tight" aria-labelledby="h-dl">
+  <div class="wrap download">
+    <div>
+      <h2 class="display h2" id="h-dl">Le dossier complet</h2>
+      <p class="lead after">Architecture technique, résultats attendus, feuille de route et étude d'impact, réunis dans notre présentation.</p>
+    </div>
+    <a class="btn" href="SmartFlow-Presentation.pdf" download>Télécharger la présentation (PDF, 0,7&nbsp;Mo)</a>
+  </div>
+</section>
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div>
-        <a href="index.html" class="footer-logo">SmartFlow</a>
-        <p class="footer-slogan">Des feux qui pensent. Pour une ville qui respire.</p>
+<section class="cta on-asphalt" aria-labelledby="h-cta">
+  <div class="zebra" aria-hidden="true"></div>
+  <div class="wrap cta__in">
+    <h2 class="display h2" id="h-cta">Votre ville peut être la prochaine.</h2>
+    <div>
+      <p class="lead">Collectivités pilotes, partenaires ou soutiens : nous cherchons les premiers carrefours réels.</p>
+      <div class="actions">
+        <a class="btn btn--light" href="contact">Devenir ville pilote</a>
+        <a class="link" href="projet">Découvrir le projet</a>
       </div>
-      <nav class="footer-links" aria-label="Liens du pied de page">
-        <a href="index.html">Accueil</a>
-        <a href="solution.html">La Solution</a>
-        <a href="projet.html">Le Projet</a>
-        <a href="demo.html">Démo</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://github.com/5ps5m5sgns-stack/SmartFlow" target="_blank" rel="noopener">GitHub ↗</a>
-      </nav>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-mentions">Open-source MIT License · Respect total de la vie privée · <a href="mentions-legales.html" style="color:inherit;text-decoration:underline">Mentions légales</a> · <a href="politique-confidentialite.html" style="color:inherit;text-decoration:underline">Confidentialité</a></p>
-      <p class="footer-copy">© 2026 Philippine Carpentier &amp; Gabriel Ponthieu</p>
+  </div>
+</section>
+<footer class="foot on-asphalt">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand" href="./" aria-label="SmartFlow, accueil"><img src="assets/icon-64.png" width="30" height="30" alt="">SmartFlow</a>
+      <p class="foot__slogan">Des feux qui pensent. Pour une ville qui respire.</p>
     </div>
+    <nav aria-label="Pied de page">
+      <ul class="foot__nav">
+        <li><a href="./">Accueil</a></li>
+        <li><a href="solution">La solution</a></li>
+        <li><a href="projet">Le projet</a></li>
+        <li><a href="demo">Démo</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="https://github.com/5ps5m5sgns-stack/SmartFlow" rel="noopener">Code source sur GitHub</a></li>
+      </ul>
+    </nav>
+    <p class="foot__legal">
+      <span>Logiciel libre, licence MIT</span>
+      <span><a href="mentions-legales">Mentions légales</a></span>
+      <span><a href="politique-confidentialite">Confidentialité</a></span>
+      <span>© 2026 Philippine Carpentier et Gabriel Ponthieu</span>
+    </p>
   </div>
 </footer>
-
-<script>
-// ═══════════════════════════════════════════
-//  CURSOR
-// ═══════════════════════════════════════════
-(function(){
-  const c=document.getElementById('cursor'),r=document.getElementById('cursor-ring');
-  let mx=-100,my=-100,rx=-100,ry=-100;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-  (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;c.style.left=mx+'px';c.style.top=my+'px';r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();
-  document.querySelectorAll('a,button').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{c.style.transform='translate(-50%,-50%) scale(2)';r.style.opacity='.8';r.style.transform='translate(-50%,-50%) scale(1.5)'});
-    el.addEventListener('mouseleave',()=>{c.style.transform='translate(-50%,-50%) scale(1)';r.style.opacity='.45';r.style.transform='translate(-50%,-50%) scale(1)'});
-  });
-})();
-
-// ── SCROLL BAR ──
-window.addEventListener('scroll',()=>{
-  const sb=document.getElementById('scroll-bar');
-  const pct=scrollY/(document.documentElement.scrollHeight-innerHeight)*100;
-  sb.style.width=pct+'%';
-  document.getElementById('navbar').classList.toggle('scrolled',scrollY>80);
-},{passive:true});
-
-// ── HAMBURGER ──
-(function(){
-  const b=document.getElementById('hamburger-btn'),n=document.getElementById('mobile-nav'),c=document.getElementById('mobile-nav-close');
-  if(!b)return;
-  const close=()=>{n.classList.remove('open');document.body.style.overflow='';b.setAttribute('aria-expanded','false')};
-  b.addEventListener('click',()=>{n.classList.add('open');document.body.style.overflow='hidden';b.setAttribute('aria-expanded','true')});
-  c.addEventListener('click',close);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-})();
-
-// ═══════════════════════════════════════════
-//  SIMULATION CONSTANTS
-// ═══════════════════════════════════════════
-const W=460,H=480,CX=230,CY=240,RH=26,LO=9,CL=18,CW=11,MAX_SPD=2.0,MIN_GAP=4,SM=2;
-// ── Projection isométrique (monde 2D → écran 2.5D) ──
-const SW=460,SH=380;
-const K=(SW-34)/(W+H);
-const OX=SW/2,OY=(SH-(W+H)*K*.5)/2-8;
-const IX=(x,y)=>OX+(x-y)*K;
-const IY=(x,y,z)=>OY+(x+y)*K*.5-(z||0);
-function shade(hex,f){const n=parseInt(hex.slice(1),16);const r=Math.min(255,(n>>16&255)*f)|0,g=Math.min(255,(n>>8&255)*f)|0,b=Math.min(255,(n&255)*f)|0;return`rgb(${r},${g},${b})`}
-function quad(ctx,a,b,c,d){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill()}
-const STOP={S:CY-RH-SM,N:CY+RH+SM,E:CX-RH-SM,W:CX+RH+SM};
-const LANE={S:CX+LO,N:CX-LO,E:CY+LO,W:CY-LO};
-const COLORS={S:'#4a8fff',N:'#a78bfa',E:'#fb923c',W:'#f87171'};
-const SPAWN_RATE={S:1.0,N:1.0,E:11.0,W:11.0};
-
-// ═══════════════════════════════════════════
-//  SIMULATION CLASS
-// ═══════════════════════════════════════════
-class Sim{
-  constructor(canvas,mode){
-    this.cv=canvas;this.ctx=canvas.getContext('2d');this.mode=mode;
-    // Rendu net sur écrans haute densité (Retina, 4K)
-    const dpr=Math.min(2,window.devicePixelRatio||1);
-    this.dpr=dpr;
-    canvas.width=SW*dpr;canvas.height=SH*dpr;
-    canvas.style.aspectRatio=SW+' / '+SH;
-    this.ctx.scale(dpr,dpr);
-    this.reset()
-  }
-
-  reset(){
-    this.cars=[];this.phase='EW';this.yellow=false;this.pt=0;this.yt=0;this.elapsed=0;
-    this.particles=[];this.pulses=[];this.puffT=0;
-    this.nxt={S:.3,N:.6,E:5,W:7};
-    this.done=0;this.totalWait=0;this.idleTime=0;
-    this.lastDecision='';this.decisionTimer=0;
-    this._preSpawn();
-  }
-
-  _preSpawn(){
-    for(let i=0;i<4;i++){
-      this.cars.push({dir:'S',front:-CL-i*(CL+MIN_GAP+3),lane:LANE.S,speed:MAX_SPD,waiting:false,waitTime:0,inInt:false,color:COLORS.S});
-      this.cars.push({dir:'N',front:H+CL+i*(CL+MIN_GAP+3),lane:LANE.N,speed:MAX_SPD,waiting:false,waitTime:0,inInt:false,color:COLORS.N});
-    }
-  }
-
-  updatePhase(dt){
-    if(this.yellow){
-      this.yt+=dt;
-      if(this.yt>=2){this.yellow=false;this.yt=0;this.phase=this.phase==='NS'?'EW':'NS';this.pt=0;if(this.pulses.length<4)this.pulses.push({t:0})}
-      return;
-    }
-    this.pt+=dt;
-    if(this.mode==='fixed'){
-      if(this.pt>=22){this.yellow=true;this.yt=0}
-    }else{
-      if(this.pt>=5){
-        const nsQ=this._qCount('NS'),ewQ=this._qCount('EW');
-        const curQ=this.phase==='NS'?nsQ:ewQ,othQ=this.phase==='NS'?ewQ:nsQ;
-        const sw=(othQ>curQ+2)||(curQ===0&&othQ>0)||(this.pt>=28);
-        if(sw){
-          this.yellow=true;this.yt=0;
-          const to=this.phase==='NS'?'Est-Ouest':'Nord-Sud';
-          this.lastDecision=curQ===0&&othQ>0?`File vide → passage ${to}`:othQ>curQ+2?`Priorité ${to} · ${othQ} véh.`:`Durée max → rotation`;
-          this.decisionTimer=4;
-        }
-      }
-      if(this.decisionTimer>0)this.decisionTimer-=dt;
-    }
-  }
-
-  _qCount(axis){return this.cars.filter(c=>{const ok=axis==='NS'?(c.dir==='N'||c.dir==='S'):(c.dir==='E'||c.dir==='W');return ok&&c.waiting}).length}
-  isGreen(dir){if(this.yellow)return false;return(dir==='N'||dir==='S')?this.phase==='NS':this.phase==='EW'}
-  lightColor(axis){if(this.yellow)return'#fbbf24';return this.phase===axis?'#13C99A':'#ff4040'}
-
-  spawnCars(dt){
-    for(const dir of['S','N','E','W']){
-      this.nxt[dir]-=dt;
-      if(this.nxt[dir]<=0){this.nxt[dir]=SPAWN_RATE[dir]*(.5+Math.random()*1);this._trySpawn(dir)}
-    }
-  }
-
-  _trySpawn(dir){
-    const sf=dir==='S'?-CL:dir==='N'?H+CL:dir==='E'?-CL:W+CL;
-    if(!this.cars.some(c=>c.dir===dir&&Math.abs(c.front-sf)<CL+22))
-      this.cars.push({dir,front:sf,lane:LANE[dir],speed:MAX_SPD,waiting:false,waitTime:0,inInt:false,color:COLORS[dir]});
-  }
-
-  updateCars(dt){
-    const byDir={S:[],N:[],E:[],W:[]};
-    this.cars.forEach(c=>byDir[c.dir].push(c));
-    byDir.S.sort((a,b)=>b.front-a.front);byDir.N.sort((a,b)=>a.front-b.front);
-    byDir.E.sort((a,b)=>b.front-a.front);byDir.W.sort((a,b)=>a.front-b.front);
-    const rem=[];
-    for(const dir of['S','N','E','W']){
-      byDir[dir].forEach((car,idx)=>{
-        car.inInt=dir==='S'?car.front>STOP.S:dir==='N'?car.front<STOP.N:dir==='E'?car.front>STOP.E:car.front<STOP.W;
-        const green=this.isGreen(dir)||car.inInt;
-        let tgt=MAX_SPD,stop=false;
-        if(!green){
-          const d=dir==='S'?STOP.S-car.front:dir==='N'?car.front-STOP.N:dir==='E'?STOP.E-car.front:car.front-STOP.W;
-          if(d<=0)stop=true;else if(d<32)tgt=MAX_SPD*(d/32);
-        }
-        if(idx>0){
-          const g=(dir==='S'||dir==='E')?byDir[dir][idx-1].front-CL-car.front:car.front-CL-byDir[dir][idx-1].front;
-          if(g<=MIN_GAP)stop=true;else if(g<28)tgt=Math.min(tgt,MAX_SPD*Math.max(0,(g-MIN_GAP)/25));
-        }
-        car.speed=stop?0:Math.min(MAX_SPD,Math.max(0,tgt));
-        car.waiting=car.speed<.15;
-        if(car.waiting){car.waitTime+=dt;this.idleTime+=dt}
-        const mv=car.speed*dt*60;
-        if(dir==='S'||dir==='E')car.front+=mv;else car.front-=mv;
-        if((dir==='S'&&car.front>H+20)||(dir==='N'&&car.front<-20)||(dir==='E'&&car.front>W+20)||(dir==='W'&&car.front<-20)){this.done++;this.totalWait+=car.waitTime;rem.push(car)}
-      });
-    }
-    rem.forEach(c=>{const i=this.cars.indexOf(c);if(i>-1)this.cars.splice(i,1)});
-  }
-
-  update(dt){this.elapsed+=dt;this.updatePhase(dt);this.spawnCars(dt);this.updateCars(dt);this.updateFx(dt)}
-
-  // Fumée d'échappement des voitures à l'arrêt + ondes de phase
-  updateFx(dt){
-    this.puffT-=dt;
-    if(this.puffT<=0){
-      this.puffT=.13;
-      const wait=this.cars.filter(c=>c.waiting);
-      if(wait.length&&this.particles.length<70){
-        const c=wait[(Math.random()*wait.length)|0];
-        let px,py;
-        if(c.dir==='S'){px=c.lane;py=c.front-CL}
-        else if(c.dir==='N'){px=c.lane;py=c.front+CL}
-        else if(c.dir==='E'){px=c.front-CL;py=c.lane}
-        else{px=c.front+CL;py=c.lane}
-        this.particles.push({x:px+(Math.random()-.5)*5,y:py+(Math.random()-.5)*5,z:5,vz:10+Math.random()*8,life:0,max:1.2+Math.random()*.7});
-      }
-    }
-    this.particles=this.particles.filter(p=>{p.life+=dt;p.z+=p.vz*dt;p.x+=Math.sin(p.life*4+p.z)*3*dt;return p.life<p.max});
-    this.pulses=this.pulses.filter(p=>{p.t+=dt;return p.t<1.5});
-  }
-
-  getStats(){
-    const waiting=this.cars.filter(c=>c.waiting).length;
-    const inProg=this.cars.reduce((s,c)=>s+c.waitTime,0);
-    const tot=this.done+this.cars.length;
-    return{waiting,avgWait:tot>0?(this.totalWait+inProg)/tot:0,co2:Math.round(this.idleTime*2.3),nsQ:this._qCount('NS'),ewQ:this._qCount('EW')};
-  }
-
-  phaseLabel(){
-    return`${this.phase} ${Math.round(this.pt)}s`;
-  }
-
-  // ── RENDU ISOMÉTRIQUE 2.5D ──
-  // Transform sol : le monde (x,y) est projeté en losange iso, dpr inclus
-  _gT(ctx){const d=this.dpr;ctx.setTransform(K*d,.5*K*d,-K*d,.5*K*d,OX*d,OY*d)}
-
-  draw(){
-    const ctx=this.ctx;
-    ctx.clearRect(0,0,SW,SH);
-    this._bg(ctx);
-    this._ground(ctx);
-    this._scene(ctx);
-    this._qLabels(ctx);
-    this._hint(ctx);
-  }
-
-  _bg(ctx){
-    const g=ctx.createLinearGradient(0,0,0,SH);
-    g.addColorStop(0,'#0c2014');g.addColorStop(1,'#07140d');
-    ctx.fillStyle=g;ctx.fillRect(0,0,SW,SH);
-    const cx=IX(CX,CY),cy=IY(CX,CY);
-    const rg=ctx.createRadialGradient(cx,cy,0,cx,cy,180);
-    rg.addColorStop(0,this.mode==='smart'?'rgba(19,201,154,.08)':'rgba(255,70,70,.05)');
-    rg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=rg;ctx.fillRect(0,0,SW,SH);
-  }
-
-  _ground(ctx){
-    ctx.save();this._gT(ctx);
-    ctx.fillStyle='#0b1c11';ctx.fillRect(-6,-6,W+12,H+12);
-    ctx.strokeStyle='rgba(19,201,154,.045)';ctx.lineWidth=1;
-    ctx.beginPath();
-    for(let x=0;x<=W;x+=46){ctx.moveTo(x,0);ctx.lineTo(x,H)}
-    for(let y=0;y<=H;y+=46){ctx.moveTo(0,y);ctx.lineTo(W,y)}
-    ctx.stroke();
-    ctx.fillStyle='#16271c';ctx.fillRect(CX-RH,0,RH*2,H);ctx.fillRect(0,CY-RH,W,RH*2);
-    ctx.fillStyle='#1c3022';ctx.fillRect(CX-RH,CY-RH,RH*2,RH*2);
-    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1.2;
-    ctx.beginPath();
-    ctx.moveTo(CX-RH,0);ctx.lineTo(CX-RH,CY-RH);ctx.moveTo(CX-RH,CY+RH);ctx.lineTo(CX-RH,H);
-    ctx.moveTo(CX+RH,0);ctx.lineTo(CX+RH,CY-RH);ctx.moveTo(CX+RH,CY+RH);ctx.lineTo(CX+RH,H);
-    ctx.moveTo(0,CY-RH);ctx.lineTo(CX-RH,CY-RH);ctx.moveTo(CX+RH,CY-RH);ctx.lineTo(W,CY-RH);
-    ctx.moveTo(0,CY+RH);ctx.lineTo(CX-RH,CY+RH);ctx.moveTo(CX+RH,CY+RH);ctx.lineTo(W,CY+RH);
-    ctx.stroke();
-    ctx.setLineDash([8,10]);ctx.strokeStyle='rgba(255,255,255,.1)';
-    ctx.beginPath();ctx.moveTo(CX,0);ctx.lineTo(CX,CY-RH);ctx.moveTo(CX,CY+RH);ctx.lineTo(CX,H);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(0,CY);ctx.lineTo(CX-RH,CY);ctx.moveTo(CX+RH,CY);ctx.lineTo(W,CY);ctx.stroke();
-    ctx.setLineDash([]);
-    // passages piétons
-    ctx.fillStyle='rgba(255,255,255,.12)';
-    for(let x=CX-RH+2;x<CX+RH-2;x+=7){ctx.fillRect(x,CY-RH-13,4,8);ctx.fillRect(x,CY+RH+5,4,8)}
-    for(let y=CY-RH+2;y<CY+RH-2;y+=7){ctx.fillRect(CX-RH-13,y,8,4);ctx.fillRect(CX+RH+5,y,8,4)}
-    // lignes d'arrêt
-    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;
-    ctx.beginPath();
-    ctx.moveTo(CX,CY-RH);ctx.lineTo(CX+RH,CY-RH);
-    ctx.moveTo(CX-RH,CY+RH);ctx.lineTo(CX,CY+RH);
-    ctx.moveTo(CX-RH,CY);ctx.lineTo(CX-RH,CY+RH);
-    ctx.moveTo(CX+RH,CY-RH);ctx.lineTo(CX+RH,CY);
-    ctx.stroke();
-    // onde au changement de phase (cercle monde → ellipse iso automatique)
-    this.pulses.forEach(p=>{
-      const a=.32*(1-p.t/1.5);
-      ctx.strokeStyle=`rgba(19,201,154,${a})`;ctx.lineWidth=3;
-      ctx.beginPath();ctx.arc(CX,CY,12+p.t*150,0,Math.PI*2);ctx.stroke();
-    });
-    ctx.restore();
-  }
-
-  // Tri peintre : tout objet est dessiné du plus lointain au plus proche (profondeur = x+y monde)
-  _scene(ctx){
-    const items=[];
-    this.cars.forEach(c=>{
-      let wx,wy;
-      if(c.dir==='S'){wx=c.lane;wy=c.front-CL/2}
-      else if(c.dir==='N'){wx=c.lane;wy=c.front+CL/2}
-      else if(c.dir==='E'){wx=c.front-CL/2;wy=c.lane}
-      else{wx=c.front+CL/2;wy=c.lane}
-      items.push({d:wx+wy,t:'car',c});
-    });
-    const off=10;
-    items.push({d:CX+RH+off+CY-RH-off,t:'lt',x:CX+RH+off,y:CY-RH-off,axis:'NS'});
-    items.push({d:CX-RH-off+CY+RH+off,t:'lt',x:CX-RH-off,y:CY+RH+off,axis:'NS'});
-    items.push({d:CX-RH-off+CY-RH-off,t:'lt',x:CX-RH-off,y:CY-RH-off,axis:'EW'});
-    items.push({d:CX+RH+off+CY+RH+off,t:'lt',x:CX+RH+off,y:CY+RH+off,axis:'EW'});
-    this.particles.forEach(p=>items.push({d:p.x+p.y,t:'fx',p}));
-    items.sort((a,b)=>a.d-b.d);
-    items.forEach(it=>{
-      if(it.t==='car')this._car(ctx,it.c);
-      else if(it.t==='lt')this._light(ctx,it.x,it.y,this.lightColor(it.axis));
-      else this._puff(ctx,it.p);
-    });
-  }
-
-  _car(ctx,c){
-    let x1,y1,x2,y2;
-    if(c.dir==='S'){x1=c.lane-CW/2;x2=c.lane+CW/2;y1=c.front-CL;y2=c.front}
-    else if(c.dir==='N'){x1=c.lane-CW/2;x2=c.lane+CW/2;y1=c.front;y2=c.front+CL}
-    else if(c.dir==='E'){x1=c.front-CL;x2=c.front;y1=c.lane-CW/2;y2=c.lane+CW/2}
-    else{x1=c.front;x2=c.front+CL;y1=c.lane-CW/2;y2=c.lane+CW/2}
-    const hp=7;
-    const A=[IX(x1,y1),IY(x1,y1)],B=[IX(x2,y1),IY(x2,y1)],Cq=[IX(x2,y2),IY(x2,y2)],D=[IX(x1,y2),IY(x1,y2)];
-    const At=[A[0],A[1]-hp],Bt=[B[0],B[1]-hp],Ct=[Cq[0],Cq[1]-hp],Dt=[D[0],D[1]-hp];
-    // ombre portée
-    ctx.fillStyle='rgba(0,0,0,.32)';
-    quad(ctx,[A[0]+2,A[1]+1.5],[B[0]+2,B[1]+1.5],[Cq[0]+2,Cq[1]+1.5],[D[0]+2,D[1]+1.5]);
-    // faces visibles (est + sud) puis toit
-    ctx.fillStyle=shade(c.color,.42);quad(ctx,B,Cq,Ct,Bt);
-    ctx.fillStyle=shade(c.color,.62);quad(ctx,D,Cq,Ct,Dt);
-    ctx.fillStyle=c.color;quad(ctx,At,Bt,Ct,Dt);
-    // pare-brise (bande sombre côté avant du toit)
-    const L=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
-    let f1,f2,b1,b2;
-    if(c.dir==='S'){f1=Dt;f2=Ct;b1=At;b2=Bt}
-    else if(c.dir==='N'){f1=At;f2=Bt;b1=Dt;b2=Ct}
-    else if(c.dir==='E'){f1=Bt;f2=Ct;b1=At;b2=Dt}
-    else{f1=At;f2=Dt;b1=Bt;b2=Ct}
-    ctx.fillStyle='rgba(8,18,12,.45)';
-    quad(ctx,L(f1,b1,.12),L(f2,b2,.12),L(f2,b2,.42),L(f1,b1,.42));
-    // feux stop au freinage / à l'arrêt
-    if(c.waiting||c.speed<.6){
-      let rx,ry;
-      if(c.dir==='S'){rx=c.lane;ry=y1}else if(c.dir==='N'){rx=c.lane;ry=y2}else if(c.dir==='E'){rx=x1;ry=c.lane}else{rx=x2;ry=c.lane}
-      const px=IX(rx,ry),py=IY(rx,ry)-hp/2;
-      const g=ctx.createRadialGradient(px,py,0,px,py,9);
-      g.addColorStop(0,'rgba(255,60,60,.55)');g.addColorStop(1,'rgba(255,60,60,0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,9,0,Math.PI*2);ctx.fill();
-    }
-  }
-
-  _light(ctx,wx,wy,col){
-    const gx=IX(wx,wy),gy=IY(wx,wy),hp=30;
-    // reflet coloré au sol
-    ctx.globalAlpha=.16;ctx.fillStyle=col;
-    ctx.beginPath();ctx.ellipse(gx,gy,12,5.5,0,0,Math.PI*2);ctx.fill();
-    ctx.globalAlpha=1;
-    // poteau
-    ctx.strokeStyle='#27402f';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy-hp);ctx.stroke();
-    // boîtier 3 lampes
-    ctx.fillStyle='#0a150d';ctx.beginPath();ctx.roundRect(gx-5,gy-hp-17,10,19,3);ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.stroke();
-    const lamps=['#ff4040','#fbbf24','#13C99A'];
-    const act=col==='#ff4040'?0:col==='#fbbf24'?1:2;
-    lamps.forEach((lc,i)=>{
-      const ly=gy-hp-12.5+i*5.5;
-      if(i===act){
-        ctx.save();ctx.shadowColor=lc;ctx.shadowBlur=9;
-        ctx.fillStyle=lc;ctx.beginPath();ctx.arc(gx,ly,2.4,0,Math.PI*2);ctx.fill();
-        ctx.restore();
-        const g=ctx.createRadialGradient(gx,ly,0,gx,ly,8);
-        g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');
-        ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,ly,8,0,Math.PI*2);ctx.fill();
-      }else{
-        ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(gx,ly,2.4,0,Math.PI*2);ctx.fill();
-      }
-    });
-  }
-
-  _puff(ctx,p){
-    const a=.26*(1-p.life/p.max);
-    ctx.fillStyle=`rgba(155,170,160,${a})`;
-    ctx.beginPath();ctx.arc(IX(p.x,p.y),IY(p.x,p.y,p.z),2.5+p.life*4,0,Math.PI*2);ctx.fill();
-  }
-
-  _qLabels(ctx){
-    const cnt={S:0,N:0,E:0,W:0};
-    this.cars.forEach(c=>{if(c.waiting)cnt[c.dir]++});
-    ctx.save();ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    const badge=(wx,wy,n,isRed)=>{
-      if(n===0)return;
-      const x=IX(wx,wy),y=IY(wx,wy)-16;
-      const col=isRed?'rgba(225,45,45,.88)':'rgba(10,160,110,.85)';
-      const txt=`${n} véh.`,tw=ctx.measureText(txt).width;
-      ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x-tw/2-7,y-9,tw+14,18,5);ctx.fill();
-      ctx.fillStyle='#fff';ctx.fillText(txt,x,y);
-    };
-    const nsRed=!this.isGreen('S')&&!this.yellow;
-    const ewRed=!this.isGreen('E')&&!this.yellow;
-    badge(LANE.S,46,cnt.S,nsRed);badge(LANE.N,H-46,cnt.N,nsRed);
-    badge(46,LANE.E,cnt.E,ewRed);badge(W-46,LANE.W,cnt.W,ewRed);
-    ctx.restore();
-  }
-
-  _hint(ctx){
-    ctx.save();ctx.font='10px Inter,sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillStyle='rgba(255,255,255,0.18)';
-    const t=this.yellow?`jaune ${(this.yt).toFixed(1)}s`:`${this.phase} vert ${Math.round(this.pt)}s`;
-    ctx.fillText(t,SW-10,SH-8);ctx.restore();
-  }
-}
-
-// ═══════════════════════════════════════════
-//  BOOT
-// ═══════════════════════════════════════════
-const simFix=new Sim(document.getElementById('cv-fix'),'fixed');
-const simSmt=new Sim(document.getElementById('cv-smt'),'smart');
-let speedMult=1,lastTs=null;
-
-const $=id=>document.getElementById(id);
-function updateUI(){
-  const a=simFix.getStats(),b=simSmt.getStats();
-  $('fix-q').textContent=a.waiting;$('fix-w').textContent=a.avgWait.toFixed(1);$('fix-co2').textContent=a.co2;
-  $('smt-q').textContent=b.waiting;$('smt-w').textContent=b.avgWait.toFixed(1);$('smt-saved').textContent=Math.max(0,a.co2-b.co2);
-  $('fix-phase').textContent=simFix.phaseLabel();$('smt-phase').textContent=simSmt.phaseLabel();
-  if(simSmt.decisionTimer>0&&simSmt.lastDecision)$('brain').textContent=simSmt.lastDecision;
-  else $('brain').textContent=simSmt.yellow?'Transition en cours…':`Phase ${simSmt.phase==='NS'?'Nord-Sud':'Est-Ouest'} · NS:${b.nsQ} EW:${b.ewQ} véhicules en file`;
-  if(a.avgWait>.8&&b.avgWait>.1){
-    const r=a.avgWait/b.avgWait,p=Math.round((1-1/r)*100);
-    $('cmp-ratio').textContent=r.toFixed(1)+' ×';$('cmp-pct').textContent=Math.min(p,99)+'%';
-    $('cmp-bar').style.width=Math.min(95,(r-1)/5*100)+'%';
-    document.getElementById('compare').style.display='flex';
-  }
-}
-
-// Pause de la simulation quand elle sort du viewport (économie CPU/batterie)
-let simVisible=true;
-new IntersectionObserver(en=>{simVisible=en[0].isIntersecting;if(simVisible)lastTs=null},{threshold:.04}).observe(document.getElementById('sim'));
-
-function loop(ts){
-  if(simVisible){
-    if(!lastTs)lastTs=ts;
-    const dt=Math.min((ts-lastTs)/1000,.05);lastTs=ts;
-    for(let i=0;i<speedMult;i++){simFix.update(dt);simSmt.update(dt)}
-    simFix.draw();simSmt.draw();updateUI();
-  }
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-document.querySelectorAll('.spd-btn').forEach(b=>{
-  b.addEventListener('click',()=>{document.querySelectorAll('.spd-btn').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');speedMult=parseInt(b.dataset.s)});
-});
-$('rst').addEventListener('click',()=>{
-  simFix.reset();simSmt.reset();
-  $('cmp-pct').textContent='';$('cmp-ratio').textContent='';$('cmp-bar').style.width='0%';
-  document.getElementById('compare').style.display='none';
-});
-</script>
 </body>
 </html>

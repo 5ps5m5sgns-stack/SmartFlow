@@ -1,0 +1,14 @@
+{
+  "name": "SmartFlow",
+  "short_name": "SmartFlow",
+  "description": "Des feux qui pensent, pour une ville qui respire.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5F6F3",
+  "theme_color": "#F5F6F3",
+  "icons": [
+    { "src": "/assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
